@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Geeta</title>
+<style>
+body {
+    text-align:center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(45deg, #ff4e50, #f9d423, #24c6dc, #ff6b6b);
+    background-size: 400% 400%;
+    animation: bgAnimation 15s infinite alternate;
+    color: white;
+    margin:0;
+    padding:0;
+}
+@keyframes bgAnimation {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+h1 {
+    margin-top:30px;
+    font-size:60px;
+    animation: pulse 2s infinite;
+}
+.message p {
+    font-size:32px;
+    margin:20px;
+    animation: textAnim 3s infinite alternate;
+}
+@keyframes pulse {
+    0%,100% {transform: scale(1);}
+    50% {transform: scale(1.1);}
+}
+@keyframes textAnim {
+    0%,100% {transform: scale(1);}
+    50% {transform: scale(1.05);}
+}
+
+.slideshow-container {
+    max-width:700px;
+    margin:auto;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+.slideshow-container img {
+    width:100%;
+    border-radius:15px;
+    display:none;
+    transition: opacity 1s;
+}
+</style>
+</head>
+<body>
+
+<h1>🎉 Happy Birthday Geeta 🎂</h1>
+
+<div class="message">
+<p>Happy Birthday, my love! 💖 Tum meri life ka brightest star ho. Hamesha aise hi smile karte raho 🥰✨</p>
+<p>Happy Birthday, my love! 🎂 Tumhari har khushi meri khushi hai. Tum hamesha amazing raho 😘💛</p>
+<p>Happy Birthday, my love! 🥳 Tum meri duniya ka best part ho. Har din tumhari life magic se bhara ho 💫💖</p>
+<p>Happy Birthday, my love! 😍 Tum meri life ko special banate ho. Hamesha khilte raho aur dreams poore ho 🎉💛</p>
+<p>Happy Birthday, my love! 💕 Tum meri heart ki favorite melody ho. Hamesha smile karte raho aur sabse zyada happy raho 🥰🎂</p>
+<p>Happy Birthday, my love! 🌸 Tum meri duniya ka reason ho khush rehne ka. Hamesha bright aur amazing raho 💖✨</p>
+<p>Happy Birthday, my love! 🥳 Tum meri life ka sweetest surprise ho. Tumhari muskaan se sab kuch perfect lagta hai 😍💛</p>
+<p>Happy Birthday, my love! 🎉 Tum meri life ka sunshine ho. Har moment tumhare saath special hai 💖☀️</p>
+<p>Happy Birthday, my love! 💕 Tum meri heart ka treasure ho. Hamesha khush raho aur har din magical ho 🥰🎂</p>
+<p>Happy Birthday, my love! 😘 Tum meri life ka favorite part ho. Tumhari muskaan meri duniya ko bright kar deti hai 💖✨</p>
+</div>
+
+<div class="slideshow-container">
+  <img src="photo1.jpg" class="slide">
+  <img src="photo2.jpg" class="slide">
+  <img src="photo3.jpg" class="slide">
+  <img src="photo4.jpg" class="slide">
+  <img src="photo5.jpg" class="slide">
+  <img src="photo6.jpg" class="slide">
+  <img src="photo7.jpg" class="slide">
+  <img src="photo8.jpg" class="slide">
+  <img src="photo9.jpg" class="slide">
+  <img src="photo10.jpg" class="slide">
+</div>
+
+<!-- Background Music -->
+<audio id="birthdayAudio" autoplay loop muted>
+    <source src="birthday_song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let slides = document.getElementsByClassName("slide");
+let current = 0;
+
+function showSlide(index){
+    for(let i=0;i<slides.length;i++){
+        slides[i].style.display="none";
+    }
+    slides[index].style.display="block";
+}
+
+function nextSlide(){
+    current = (current+1) % slides.length;
+    showSlide(current);
+}
+
+showSlide(current);
+setInterval(nextSlide, 3000); // 3 सेकंड में next image
+
+// Auto-unmute on first user interaction
+let audio = document.getElementById("birthdayAudio");
+function unmuteAudio() {
+    audio.muted = false;
+    audio.play();
+    document.removeEventListener("click", unmuteAudio);
+    document.removeEventListener("touchstart", unmuteAudio);
+}
+document.addEventListener("click", unmuteAudio);
+document.addEventListener("touchstart", unmuteAudio);
+</script>
+
+</body>
+</html>
